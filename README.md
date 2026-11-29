@@ -2,6 +2,8 @@
 
 This desktop prototype explores the opening deal of Palace. Two players get six cards in hand and three bottom cards each. The first player's hand appears on a green table. Both players' deals are also printed in the terminal, so someone studying the code can follow a card from the shuffled deck to the screen.
 
+The prototype makes the deal visible in two different ways. On the table a card is a picture the player can click. In the terminal the same card has an ID, a numeric rank, and a suit. Following one card through those two views is a way to explore the Java model and its JavaFX controls.
+
 ![Six face-up playing cards on the green JavaFX table, below the Home, Play, Continue, and Exit buttons](docs/screenshots/dealt-hand.png)
 
 *The first player's opening hand. The terminal also lists the three bottom cards dealt to each player.*
@@ -11,6 +13,12 @@ This desktop prototype explores the opening deal of Palace. Two players get six 
 **Play** opens the settings screen, and **Continue** deals the cards. Clicking a visible card prints its rank and suit. **Home** returns to the title. The prototype ends at the opening hand. It has no turn sequence, computer moves, or winner detection.
 
 JavaFX draws the screens and handles mouse clicks. The Java controller connects those inputs to the deal. The game screen uses a CSV index to find an image for each card, keeping the deck's card IDs independent of the artwork. [Controller](src/main/java/Controller.java) · [Game screen](src/main/java/GameScreen.java) · [Card index](src/main/resources/cards.csv)
+
+## What the deal contains
+
+The deck is built from 13 ranks in four suits. Its IDs distinguish cards that share a rank, so the two of clubs and two of diamonds can both appear in a hand. On the first deal, the controller removes three bottom cards and six hand cards for each player. That accounts for 18 of the 52 cards. The table shows the six hand cards of Player 1. The terminal also identifies the other player's cards, which lets you inspect the deal even though the prototype has a single table window. [Deck](src/main/java/Deck.java) · [Player](src/main/java/Player.java)
+
+The game screen joins the IDs in Player 1's hand to the corresponding rows in the art index. Each resulting card image carries its own click handler. For example, clicking a king reports its numeric rank of 13 and its suit. It stays in the hand after the click. The player model already has separate collections for hand, top, and bottom cards, but the opening choice of three face-up cards has not been connected to the interface. [Card view](src/main/java/CardView.java)
 
 ## Run locally
 
