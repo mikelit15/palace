@@ -14,6 +14,16 @@ The prototype makes the deal visible in two different ways. On the table a card 
 
 JavaFX draws the screens and handles mouse clicks. The Java controller connects those inputs to the deal. The game screen uses a CSV index to find an image for each card, keeping the deck's card IDs independent of the artwork. [Controller](src/main/java/Controller.java) · [Game screen](src/main/java/GameScreen.java) · [Card index](src/main/resources/cards.csv)
 
+## Following a card from Settings to the console
+
+![The JavaFX Settings screen with the four navigation buttons and no options to fill in](docs/screenshots/settings.png)
+
+*The Settings screen after pressing Play. Continue is already in the navigation row.*
+
+Start on the title screen and press **Play**. Settings has no fields to fill in. **Continue** is the action that actually deals the cards, and the shared navigation also lets you choose it directly from Home. Keep the terminal visible when you do. Its two hand lists and two bottom-card lists identify the cards by ID, rank and suit. Only the first player's hand appears as six card faces in the window.
+
+To trace a particular card, pick a face from that hand and find its rank and suit in the terminal's first-player list. Click the face. The new line in the terminal comes from the mouse handler attached to the matching card image. The six pictures stay where they were. Compare that response with **Home**, which swaps the whole scene back to the title. A player looking for a choice of three cards to set aside has reached the boundary of this prototype. [Shared navigation](src/main/java/AScreen.java) · [Click handler and opening deal](src/main/java/Controller.java)
+
 ## What the deal contains
 
 The deck is built from 13 ranks in four suits. Its IDs distinguish cards that share a rank, so the two of clubs and two of diamonds can both appear in a hand. On the first deal, the controller removes three bottom cards and six hand cards for each player. That accounts for 18 of the 52 cards. The table shows the six hand cards of Player 1. The terminal also identifies the other player's cards, which lets you inspect the deal even though the prototype has a single table window. [Deck](src/main/java/Deck.java) · [Player](src/main/java/Player.java)
